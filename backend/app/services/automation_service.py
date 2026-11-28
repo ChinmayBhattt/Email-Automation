@@ -126,7 +126,7 @@ async def advance_execution(
                 execution.completed_at = datetime.now(timezone.utc)
                 return
 
-            unsub_url = f"{app_settings.PUBLIC_API_URL}/api/contacts/unsubscribe?email={contact.email}"
+            unsub_url = f"{app_settings.resolved_public_api_url}/api/contacts/unsubscribe?email={contact.email}"
             vars_dict = build_contact_variables(
                 email=contact.email,
                 first_name=contact.first_name,

@@ -230,7 +230,7 @@ async def send_test_email(
     subject = f"[TEST] {render_template_string(campaign.subject, merged)}"
     html = append_unsubscribe_footer(
         render_template_string(campaign.html_body, merged),
-        f"{app_settings.PUBLIC_API_URL}/api/contacts/unsubscribe?email={payload.to_email}",
+        f"{app_settings.resolved_public_api_url}/api/contacts/unsubscribe?email={payload.to_email}",
     )
     text = render_template_string(campaign.text_body, merged) if campaign.text_body else None
 

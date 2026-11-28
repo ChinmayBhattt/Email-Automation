@@ -34,9 +34,31 @@ class Settings(BaseSettings):
     RESEND_RATE_LIMIT_PER_SEC: int = 2
     RESEND_DAILY_QUOTA: int = 10000
 
-    # App URLs
-    PUBLIC_APP_URL: str = "http://localhost:3000"
-    PUBLIC_API_URL: str = "http://localhost:8000"
+    # App URLs (on Vercel, VERCEL_PROJECT_PRODUCTION_URL / VERCEL_URL are used if unset)
+    PUBLIC_APP_URL: str = ""
+    PUBLIC_API_URL: str = ""
+    VERCEL_PROJECT_PRODUCTION_URL: str = ""
+    VERCEL_URL: str = ""
+
+    @property
+    def resolved_public_app_url(self) -> str:
+        if self.PUBLIC_APP_URL:
+            return self.PUBLIC_APP_URL.rstrip("/")
+        if self.VERCEL_PROJECT_PRODUCTION_URL:
+            return f"https://{self.VERCEL_PROJECT_PRODUCTION_URL}"
+        if self.VERCEL_URL:
+            return f"https://{self.VERCEL_URL}"
+        return "http://localhost:3000"
+
+    @property
+    def resolved_public_api_url(self) -> str:
+        if self.PUBLIC_API_URL:
+            return self.PUBLIC_API_URL.rstrip("/")
+        if self.VERCEL_PROJECT_PRODUCTION_URL:
+            return f"https://{self.VERCEL_PROJECT_PRODUCTION_URL}"
+        if self.VERCEL_URL:
+            return f"https://{self.VERCEL_URL}"
+        return "http://localhost:8000"
 
     @property
     def cors_origins_list(self) -> List[str]:

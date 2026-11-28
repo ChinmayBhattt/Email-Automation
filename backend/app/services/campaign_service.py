@@ -33,7 +33,7 @@ async def get_workspace_settings(db: AsyncSession) -> WorkspaceSettings:
             from_email=app_settings.RESEND_FROM_EMAIL,
             daily_send_quota=app_settings.RESEND_DAILY_QUOTA,
             rate_limit_per_sec=app_settings.RESEND_RATE_LIMIT_PER_SEC,
-            webhook_url=f"{app_settings.PUBLIC_API_URL}/api/webhooks/resend",
+            webhook_url=f"{app_settings.resolved_public_api_url}/api/webhooks/resend",
         )
         db.add(ws)
         await db.commit()
@@ -182,7 +182,7 @@ async def process_campaign_dispatch(db: AsyncSession, campaign_id: uuid.UUID) ->
                     rec.error_message = f"Suppressed ({c_obj.status})"
                     continue
 
-            unsub_url = f"{app_settings.PUBLIC_API_URL}/api/contacts/unsubscribe?email={rec.email}"
+            unsub_url = f"{app_settings.resolved_public_api_url}/api/contacts/unsubscribe?email={rec.email}"
             merged_vars = {**(rec.variables or {}), "unsubscribe_url": unsub_url}
             rendered_subject = render_template_string(campaign.subject, merged_vars)
             rendered_html = render_template_string(campaign.html_body, merged_vars)

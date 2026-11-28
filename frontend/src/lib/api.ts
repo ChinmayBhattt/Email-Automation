@@ -1,4 +1,9 @@
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+function getApiBase(): string {
+  if (typeof window === "undefined") {
+    return process.env.BACKEND_URL || process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+  }
+  return process.env.NEXT_PUBLIC_API_URL ?? "";
+}
 
 export function getAuthToken(): string | null {
   if (typeof window === "undefined") return null;
@@ -23,7 +28,7 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
     headers["Authorization"] = `Bearer ${token}`;
   }
 
-  const res = await fetch(`${API_BASE}${path}`, {
+  const res = await fetch(`${getApiBase()}${path}`, {
     ...options,
     headers,
   });
@@ -277,7 +282,7 @@ export const api = {
         body: fd,
       });
     },
-    exportCsvUrl: () => `${API_BASE}/api/contacts/export`,
+    exportCsvUrl: () => `${getApiBase()}/api/contacts/export`,
   },
   lists: {
     list: () => request<ContactList[]>("/api/lists"),
